@@ -1,0 +1,239 @@
+/* PewPlay UI — pannelli, pulsanti e icone comuni a tutti i giochi (stesso stile del sito, tema scuro).
+   Copia questo file nel gioco e caricalo PRIMA di style.css. Il pannello ha sempre la stessa forma
+   in ogni stato (menu, pausa, fine partita, online): cambia solo il contenuto. */
+/* Temi: scuro di base, chiaro con <html data-theme="light"> (lo imposta ui/pewplay-theme.js
+   seguendo il tema del sito, oppure le preferenze del sistema se il gioco è aperto da solo). */
+:root {
+  --pp-bg: #0a0a0f;
+  --pp-panel: #14141d;
+  --pp-raised: #1c1c27;
+  --pp-raised-hover: #232331;
+  --pp-border: #252532;
+  --pp-text: #f2f2f7;
+  --pp-text-2: #a1a1b3;
+  --pp-text-3: #8e8ea3;
+  --pp-accent: #6a4af0;
+  --pp-accent-hover: #7653f5;
+  --pp-accent-soft: rgba(124, 92, 252, 0.14);
+  --pp-backdrop: rgba(10, 10, 15, 0.72);
+  --pp-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --pp-shadow-card: 0 3px 14px rgba(0, 0, 0, 0.18);
+  --pp-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --pp-bg: #f7f7fa;
+  --pp-panel: #ffffff;
+  --pp-raised: #f3f2f7;
+  --pp-raised-hover: #ebeaf0;
+  --pp-border: #e2e1e8;
+  --pp-text: #161622;
+  --pp-text-2: #5f5f73;
+  --pp-text-3: #6e6e82;
+  --pp-accent-soft: rgba(124, 92, 252, 0.11);
+  --pp-backdrop: rgba(247, 247, 250, 0.72);
+  --pp-shadow: 0 18px 60px rgba(35, 25, 70, 0.14);
+  --pp-shadow-card: 0 3px 14px rgba(30, 20, 60, 0.06);
+  color-scheme: light;
+}
+html, body { background: var(--pp-bg); color: var(--pp-text); }
+
+.pp-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--pp-backdrop);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+  font-family: var(--pp-font);
+  color: var(--pp-text);
+}
+.pp-overlay.hidden { display: none; }
+
+.pp-panel {
+  width: min(360px, 100%);
+  margin: auto;
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  text-align: center;
+  background: var(--pp-panel);
+  border: 1px solid var(--pp-border);
+  border-radius: 20px;
+  box-shadow: var(--pp-shadow);
+  animation: pp-fade 0.15s ease-out;
+}
+@keyframes pp-fade { from { opacity: 0; } }
+
+.pp-head { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pp-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--pp-border);
+  flex: none;
+}
+.pp-eyebrow {
+  min-height: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-text-3);
+}
+.pp-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--pp-text); }
+.pp-text { font-size: 14px; line-height: 1.5; color: var(--pp-text-2); white-space: pre-line; }
+.pp-text:empty { display: none; }
+
+.pp-actions { display: flex; flex-direction: column; gap: 8px; }
+.pp-actions.hidden { display: none; }
+.pp-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pp-text-3); }
+.pp-row { display: flex; gap: 8px; }
+.pp-row > * { flex: 1 1 0; }
+
+.pp-btn {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--pp-border);
+  background: var(--pp-raised);
+  color: var(--pp-text);
+  font: 700 15px/1.2 var(--pp-font);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.pp-btn small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--pp-text-2); }
+.pp-btn:hover { background: var(--pp-raised-hover); border-color: color-mix(in srgb, var(--pp-accent) 45%, var(--pp-border)); }
+.pp-btn:active { transform: scale(0.97); }
+.pp-btn.primary { background: var(--pp-accent); border-color: transparent; color: #fff; }
+.pp-btn.primary small { color: rgba(255, 255, 255, 0.78); }
+.pp-btn.primary:hover { background: var(--pp-accent-hover); }
+.pp-btn.ghost { background: transparent; border-color: transparent; color: var(--pp-text-2); min-height: 44px; }
+.pp-btn.ghost:hover { color: var(--pp-text); background: var(--pp-raised); }
+.pp-btn[aria-pressed="true"] { border-color: var(--pp-accent); }
+.pp-btn.hidden { display: none; }
+
+.pp-iconbtn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--pp-border);
+  background: color-mix(in srgb, var(--pp-panel) 90%, transparent);
+  color: var(--pp-text);
+  cursor: pointer;
+}
+.pp-iconbtn svg { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; }
+.pp-iconbtn svg rect, .pp-iconbtn svg path:first-child { stroke: none; }
+.pp-iconbtn:active { transform: scale(0.94); }
+.pp-iconbtn[aria-pressed="false"] { opacity: 0.5; }
+.pp-iconbtn[aria-pressed="false"] .wave { display: none; }
+
+.pp-btn:focus-visible, .pp-iconbtn:focus-visible { outline: 3px solid color-mix(in srgb, var(--pp-accent) 60%, transparent); outline-offset: 3px; }
+
+.pp-details { text-align: left; font-size: 13px; color: var(--pp-text-2); }
+.pp-details summary { min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--pp-text-2); cursor: pointer; }
+.pp-details ul { padding-left: 18px; display: grid; gap: 6px; line-height: 1.4; }
+.pp-details b { color: var(--pp-text); }
+
+@media (max-height: 460px) {
+  .pp-panel { padding: 14px 16px; gap: 10px; }
+  .pp-head { gap: 4px; }
+  .pp-text { font-size: 13px; line-height: 1.4; }
+  .pp-actions { gap: 6px; }
+  .pp-btn small { display: none; }
+  .pp-icon { width: 40px; height: 40px; border-radius: 11px; }
+  .pp-title { font-size: 22px; }
+  .pp-btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-panel { animation: none; } }
+
+/* ── Schermata iniziale: titolo + una scheda per ogni modo di giocare ── */
+.pp-start {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  overflow-y: auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  background: var(--pp-bg);
+  color: var(--pp-text);
+  font-family: var(--pp-font);
+}
+.pp-start.hidden { display: none; }
+.pp-start-inner { width: min(920px, 100%); margin: auto; display: flex; flex-direction: column; gap: 22px; }
+.pp-start-head { display: flex; align-items: center; gap: 16px; }
+.pp-start-head .pp-icon { width: 64px; height: 64px; border-radius: 18px; }
+.pp-start-title { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.pp-start-lead { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--pp-text-2); }
+.pp-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.pp-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--pp-panel);
+  border: 1px solid var(--pp-border);
+  border-radius: 18px;
+  box-shadow: var(--pp-shadow-card);
+}
+.pp-mode-art { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--pp-raised); display: block; }
+.pp-mode-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.pp-mode-text { font-size: 13.5px; line-height: 1.45; color: var(--pp-text-2); flex: 1; }
+.pp-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--pp-raised); }
+.pp-seg button {
+  flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--pp-text-2); font: 700 14px/1 var(--pp-font); cursor: pointer;
+}
+.pp-seg button[aria-pressed="true"] { background: var(--pp-panel); color: var(--pp-text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--pp-border); }
+.pp-seg button:focus-visible { outline: 3px solid color-mix(in srgb, var(--pp-accent) 60%, transparent); outline-offset: 2px; }
+.pp-start-foot { font-size: 13px; color: var(--pp-text-3); text-align: center; min-height: 16px; }
+
+/* telefono in verticale: niente immagini, la prima scheda a tutta larghezza e le altre due affiancate */
+@media (max-width: 560px) {
+  .pp-start { padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }   /* lontano dagli angoli arrotondati */
+  .pp-start-inner { gap: 16px; }
+  .pp-start-head { gap: 12px; }
+  .pp-start-head .pp-icon { width: 48px; height: 48px; border-radius: 14px; }
+  .pp-start-title { font-size: 26px; }
+  .pp-start-lead { font-size: 13.5px; line-height: 1.4; }
+  .pp-modes { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pp-modes > .pp-mode:first-child { grid-column: 1 / -1; }
+  .pp-modes > .pp-mode:last-child:nth-child(even) { grid-column: 1 / -1; }   /* numero pari di schede: l'ultima non resta da sola */
+  .pp-mode { padding: 14px; gap: 8px; border-radius: 16px; }
+  .pp-mode-art { display: none; }
+  .pp-mode-title { font-size: 16px; }
+  .pp-mode-text { font-size: 12.5px; line-height: 1.4; }
+  .pp-mode .pp-btn { min-height: 46px; }
+  .pp-seg button { min-height: 40px; }
+}
+/* telefoni bassi (es. 320×568): il margine dagli angoli resta, si stringono gli spazi tra le schede */
+@media (max-width: 560px) and (max-height: 600px) {
+  .pp-start { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .pp-start-inner { gap: 10px; }
+  .pp-modes { gap: 8px; }
+  .pp-mode { padding: 11px 12px; gap: 6px; }
+}
+@media (max-width: 300px) {
+  .pp-modes { grid-template-columns: 1fr; }
+}
+/* schermi bassi (telefono in orizzontale): niente immagini, tutto su una schermata */
+@media (max-height: 520px) and (min-width: 561px) {
+  .pp-start-inner { gap: 12px; }
+  .pp-start-head .pp-icon { width: 44px; height: 44px; border-radius: 12px; }
+  .pp-start-title { font-size: 26px; }
+  .pp-start-lead { font-size: 13px; }
+  .pp-mode-art { display: none; }
+  .pp-mode { padding: 12px; gap: 8px; }
+  .pp-mode-text { font-size: 12.5px; }
+  .pp-mode .pp-btn { min-height: 42px; }
+  .pp-seg button { min-height: 34px; }
+}

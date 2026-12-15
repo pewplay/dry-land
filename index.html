@@ -1,61 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8e4b0">
+  <meta name="theme-color" content="#0a0a0f">
   <title>Dry Land</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="board" aria-label="Game board"></canvas>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="Dry Land play area">
+      <header id="head">
+        <div class="stat"><span class="stat-label" id="label-field">Field</span><span id="stat-field" class="stat-value">1</span></div>
+        <div class="stat"><span class="stat-label">Water</span><span id="stat-water" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Moves</span><span id="stat-moves" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Par</span><span id="stat-par" class="stat-value">0</span></div>
+        <div class="stat extra-stat"><span class="stat-label" id="label-extra">Stars</span><span id="stat-extra" class="stat-value">0</span></div>
+        <div class="topbar">
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
 
-  <header class="hud hud-top">
-    <div class="hud-left">
-      <h1 class="title">Dry Land</h1>
-      <div class="level" id="levelLabel">Level 1</div>
-    </div>
-    <div class="hud-right">
-      <div class="stat"><span class="stat-label">Moves</span> <span id="movesLabel">0</span></div>
-      <div class="stat"><span class="stat-label">Par</span> <span id="parLabel">0</span></div>
-    </div>
-  </header>
+      <div id="stage">
+        <div id="dike">
+          <div id="board" role="group" aria-label="Polder tiles. Pressing a tile flips it and its four neighbours between water and land."></div>
+          <svg id="mill" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M42 96 L48 46 L52 46 L58 96 Z" fill="#8a5a33"/>
+            <path d="M40 96 L60 96 L58 88 L42 88 Z" fill="#6e4525"/>
+            <g class="blades" stroke="#f3e5c3" stroke-width="4" stroke-linecap="round">
+              <path d="M50 42 L50 8"/><path d="M50 42 L84 42"/><path d="M50 42 L50 76"/><path d="M50 42 L16 42"/>
+            </g>
+            <g fill="#f3e5c3"><rect x="50" y="8" width="13" height="9" rx="2"/><rect x="75" y="42" width="9" height="13" rx="2"/><rect x="37" y="67" width="13" height="9" rx="2"/><rect x="16" y="29" width="9" height="13" rx="2"/></g>
+            <circle cx="50" cy="42" r="5" fill="#5b3a1e"/>
+          </svg>
+        </div>
+        <div id="banner" aria-hidden="true"></div>
+      </div>
 
-  <div class="message" id="message" aria-live="polite"></div>
+      <div id="controls">
+        <button id="btn-undo" class="pp-btn ctl" type="button">Undo</button>
+        <button id="btn-reset" class="pp-btn ctl" type="button">Reset</button>
+        <button id="btn-hint" class="pp-btn ctl" type="button">Hint</button>
+        <button id="btn-menu" class="pp-btn ctl" type="button">Menu</button>
+      </div>
+      <p id="hint">Press a tile to flip it <strong>and its four neighbours</strong> between water and land. Drain every tile. Hover or focus previews the flip; <strong>arrows</strong> move, <strong>Enter</strong> presses, <strong>U</strong> undo, <strong>H</strong> hint.</p>
+      <p id="live" class="sr-only" aria-live="polite"></p>
+    </section>
 
-  <div class="banner" id="banner" aria-live="polite">
-    <div class="banner-title" id="bannerTitle">Level cleared</div>
-    <div class="banner-sub" id="bannerSub"></div>
-    <div class="banner-perfect" id="bannerPerfect"></div>
-  </div>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#173a2e"/><g><rect x="7" y="7" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="20" y="7" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="33" y="7" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="7" y="20" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="20" y="20" width="11" height="11" rx="3" fill="#57c46e"/><rect x="33" y="20" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="7" y="33" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="20" y="33" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="33" y="33" width="11" height="11" rx="3" fill="#2e7fd9"/></g><path d="M22 13.5c2-2 5-2 7 0M9.5 26.5c2-2 5-2 7 0M35.5 26.5c2-2 5-2 7 0M35.5 39.5c2-2 5-2 7 0" stroke="#dff2ff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M25.5 29v-5M25.5 24c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4z" stroke="#eaffea" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Dry Land</h1>
+            <p class="pp-start-lead">A quiet little polder, half under water. Every press flips a tile and its four neighbours — drain the whole field and keep it dry.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 100" aria-hidden="true"><rect width="480" height="100" fill="#173a2e"/><g transform="translate(118,8)"><g><rect x="0" y="0" width="38" height="38" rx="9" fill="#3fae5a"/><rect x="44" y="0" width="38" height="38" rx="9" fill="#2e7fd9"/><rect x="88" y="0" width="38" height="38" rx="9" fill="#3fae5a"/><rect x="132" y="0" width="38" height="38" rx="9" fill="#57c46e"/><rect x="0" y="44" width="38" height="38" rx="9" fill="#2e7fd9"/><rect x="44" y="44" width="38" height="38" rx="9" fill="#57c46e"/><rect x="88" y="44" width="38" height="38" rx="9" fill="#2e7fd9"/><rect x="132" y="44" width="38" height="38" rx="9" fill="#3fae5a"/></g><path d="M52 19c4-4 10-4 14 0M8 63c4-4 10-4 14 0M96 63c4-4 10-4 14 0" stroke="#dff2ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M63 74V62M63 62c-6 0-9.5-4.5-9.5-11C59.5 51 63 55.5 63 62zm0 0c6 0 9.5-4.5 9.5-11C66.5 51 63 55.5 63 62z" fill="#eaffea"/><rect x="41" y="41" width="44" height="44" rx="11" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="7 6"/></g><g transform="translate(330,4)"><path d="M36 92 L43 42 L47 42 L54 92 Z" fill="#8a5a33"/><g stroke="#f3e5c3" stroke-width="4" stroke-linecap="round"><path d="M45 38 L45 6"/><path d="M45 38 L77 38"/><path d="M45 38 L45 70"/><path d="M45 38 L13 38"/></g><circle cx="45" cy="38" r="5" fill="#5b3a1e"/></g></svg>
+            <h2 class="pp-mode-title">Flip the flood away</h2>
+            <p class="pp-mode-text">Pressing a tile flips it <strong>and the tiles above, below, left and right</strong>: water becomes land, land floods back. Clear a field when every tile is green. <strong>Par</strong> is the fewest presses that can do it — match it for three stars. <strong>Calm fields</strong> are gentle 4×4s, the <strong>Polder trail</strong> grows to 6×6, and <strong>Storm drain</strong> gives you 90 seconds to clear as many big fields as you can.</p>
+            <div class="pp-seg" role="group" aria-label="Mode">
+              <button type="button" data-mode="calm">Calm fields</button>
+              <button type="button" data-mode="trail">Polder trail</button>
+              <button type="button" data-mode="storm">Storm drain</button>
+            </div>
+            <button id="btn-play" class="pp-btn primary" type="button">Start draining</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
 
-  <footer class="hud hud-bottom">
-    <button class="btn" id="resetBtn" type="button" aria-label="Reset level">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 3.5V8h4.5" /></svg>
-      <span>Reset</span>
-    </button>
-    <button class="btn" id="hintBtn" type="button" aria-label="Show a hint">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></svg>
-      <span>Hint</span>
-    </button>
-    <button class="btn btn-icon" id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false">
-      <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
-      <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M17 9.5l5 5M22 9.5l-5 5" /></svg>
-    </button>
-  </footer>
-
-  <div class="overlay" id="menu">
-    <div class="card">
-      <h2 class="card-title">Dry Land</h2>
-      <p class="card-tagline">Your job is to get rid of all the water.</p>
-      <p class="card-text" id="ruleText">Click a tile to flip it together with its four neighbours: water turns into land and land turns back into water. Drain every tile to clear the level.</p>
-      <div class="card-buttons">
-        <button class="btn btn-primary" id="playBtn" type="button">Play</button>
-        <button class="btn" id="newGameBtn" type="button">New game</button>
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#173a2e"/><g><rect x="7" y="7" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="20" y="7" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="33" y="7" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="7" y="20" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="20" y="20" width="11" height="11" rx="3" fill="#57c46e"/><rect x="33" y="20" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="7" y="33" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="20" y="33" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="33" y="33" width="11" height="11" rx="3" fill="#2e7fd9"/></g></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Dry Land</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Restart field</button>
+          <button id="ov-tertiary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
-  </div>
-
+  </main>
   <script src="game.js"></script>
 </body>
 </html>
