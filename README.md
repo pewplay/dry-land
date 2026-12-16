@@ -6,7 +6,7 @@ Drain a flooded polder tile by tile: every press flips a tile and its four neigh
 
 ## How to play
 
-Pick Calm fields, Polder trail or Storm drain and press Start. Click or tap a tile to flip it and its four direct neighbours between water and land; the field is cleared when no water tiles remain. Match the par press count for three stars. Use Undo to take a press back, Reset to start the field over, and Hint when you need a nudge. In Storm drain the clock runs for 90 seconds and every cleared field adds four seconds.
+Pick Calm fields, Polder trail or Storm drain and press Start. Click or tap a tile to flip it and its four direct neighbours between water and land; the field is cleared when no water tiles remain. Match the par press count for three stars. Use Undo to take a press back, Reset to start the field over, and Hint when you need a nudge. In Storm drain the clock runs for 90 seconds and every cleared field adds four seconds. The water left to drain is shown big at the top of the field, with moves against par beside it.
 
 | Input | Action |
 |---|---|
@@ -14,7 +14,8 @@ Pick Calm fields, Polder trail or Storm drain and press Start. Click or tap a ti
 | Mouse hover / focus | Preview which tiles will flip |
 | Arrow keys + Enter | Move between tiles and press one |
 | U / R / H | Undo, reset the field, show a hint |
-| Pause button / P / Esc | Pause or resume |
+| Pause button / P / Esc | Pause or resume (Esc exits fullscreen first) |
+| Red button, top-right | Fullscreen on or off (also in the menu; hidden on iPhone) |
 | M | Mute or unmute |
 
 ## Run it locally

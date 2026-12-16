@@ -1,0 +1,90 @@
+:root{--pp-game:#41aa61;--pp-game-dark:#0f2817}
+/* PewPlay Estetica — sistema Tank Duel applicato a tutti i giochi.
+   Caricare DOPO style.css. Palette del gioco: --pp-game / --pp-game-dark iniettate per gioco. */
+:root{
+  --pp-accent:var(--pp-game,#3f9e4d);
+  --pp-accent-hover:var(--pp-game,#3f9e4d);
+  --pp-accent-soft:color-mix(in srgb,var(--pp-game,#3f9e4d) 16%,transparent);
+  --pp-panel:color-mix(in srgb,var(--pp-game-dark,#12240f) 88%,#0a0a0f);
+  --pp-raised:color-mix(in srgb,var(--pp-game-dark,#12240f) 70%,#1c1c27);
+  --pp-raised-hover:color-mix(in srgb,var(--pp-game,#3f9e4d) 24%,#1c1c27);
+  --pp-border:color-mix(in srgb,var(--pp-game,#3f9e4d) 32%,#252532);
+  --pp-inset:24px;
+}
+:root[data-theme="light"]{
+  --pp-panel:#fff;--pp-raised:color-mix(in srgb,var(--pp-game,#3f9e4d) 8%,#f3f2f7);
+  --pp-raised-hover:color-mix(in srgb,var(--pp-game,#3f9e4d) 16%,#ebeaf0);
+  --pp-border:color-mix(in srgb,var(--pp-game,#3f9e4d) 30%,#e2e1e8);
+}
+/* angoli appena smussati, rifiniture coerenti */
+.pp-panel,.pp-mode{border-radius:12px}
+.pp-btn,.pp-iconbtn,.pp-seg,.pp-mode-art{border-radius:10px}
+.pp-seg button{border-radius:8px}
+.pp-seg button[aria-pressed="true"]{background:var(--pp-accent);color:#fff;box-shadow:none}
+.pp-btn.primary{background:var(--pp-accent)}
+.pp-btn.primary:hover{background:var(--pp-accent);filter:brightness(1.12)}
+/* menu: margini laterali generosi, colori del gioco */
+.pp-start{padding:max(24px,env(safe-area-inset-top)) clamp(36px,7vw,76px) max(24px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 120% at 50% 0%,color-mix(in srgb,var(--pp-game,#3f9e4d) 20%,var(--pp-bg)),var(--pp-bg))}
+.pp-start-inner{width:min(980px,100%)}
+.pp-mode{padding:16px}
+.pp-overlay{padding:max(20px,env(safe-area-inset-top)) clamp(24px,6vw,56px) max(20px,env(safe-area-inset-bottom))}
+/* HUD: staccato dai bordi + safe-area */
+.topbar{top:calc(20px + env(safe-area-inset-top))!important;right:calc(24px + env(safe-area-inset-right))!important;gap:8px}
+.chip,.hud,.score,.scoreboard,[class*="score-"],[class*="-score"]{border-radius:10px}
+.chip:not(.chips .chip){padding:8px 14px;font-size:15px;font-weight:700}
+.pp-iconbtn{border-radius:10px}
+/* fullscreen rosso dentro il gioco */
+.pp-fs{background:#d93a22!important;border-color:transparent!important;color:#fff!important}
+.pp-fs:hover{background:#e8492f!important}
+.pp-fs-float{position:fixed;top:calc(20px + env(safe-area-inset-top));right:calc(24px + env(safe-area-inset-right));z-index:60}
+/* ping mini: piccolo, trasparente, non intercetta tocchi */
+#ping,[id="ping"],.ping{position:fixed!important;left:calc(16px + env(safe-area-inset-left))!important;
+  bottom:calc(14px + env(safe-area-inset-bottom))!important;top:auto!important;right:auto!important;z-index:55;
+  padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.38);color:#fff;font:600 12px/1.4 system-ui,sans-serif;
+  opacity:.75;pointer-events:none!important}
+#ping[data-level="good"]{color:#7ee787}#ping[data-level="ok"]{color:#ffd866}#ping[data-level="bad"]{color:#ff8a75}
+/* lobby online: colori del gioco, via viola */
+.ppl-btn.primary{background:var(--pp-accent)!important}
+.ppl-btn.primary:hover{background:var(--pp-accent)!important;filter:brightness(1.12)}
+.ppl-panel{border-radius:12px!important}
+[class*="ppl-"]{--ppl-accent:var(--pp-accent)}
+.ppl-spinner{border-top-color:var(--pp-accent)!important}
+.ppl-input:focus,.ppl-btn:focus-visible{outline-color:color-mix(in srgb,var(--pp-accent) 60%,transparent)!important;border-color:var(--pp-accent)!important}
+/* desktop: niente controlli touch */
+@media (hover:hover) and (pointer:fine){
+  .touch-controls,.touch-ui,.mobile-controls,.dpad,.joystick,.touchpad{display:none!important}
+}
+/* pulsanti touch monocolore alzati dal bordo */
+@media (pointer:coarse){
+  .touch-controls,.mobile-controls{bottom:calc(28px + env(safe-area-inset-bottom))!important}
+  [class*="fire"],[id*="fire"]{background-image:none!important}
+}
+/* telefono orizzontale: tre card visibili senza scroll */
+@media (max-height:520px) and (min-width:561px){
+  .pp-start{padding:max(12px,env(safe-area-inset-top)) clamp(36px,6vw,64px) max(12px,env(safe-area-inset-bottom))}
+  .pp-start-inner{gap:10px}
+  .pp-start-head .pp-icon{width:40px;height:40px}
+  .pp-start-title{font-size:24px}
+  .pp-start-lead{font-size:12.5px;line-height:1.35}
+  .pp-modes{gap:12px}
+  .pp-mode{padding:12px;gap:7px}
+  .pp-mode-text{font-size:12.5px;line-height:1.35}
+  .pp-mode .pp-btn{min-height:40px}
+  .pp-seg button{min-height:32px}
+  .pp-start-foot{display:none}
+  .topbar{top:calc(14px + env(safe-area-inset-top))!important;right:calc(18px + env(safe-area-inset-right))!important}
+}
+/* verticale: margini veri, niente accavallamenti */
+@media (max-width:560px){
+  .pp-start{padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+  .pp-overlay{padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+  .topbar{top:calc(16px + env(safe-area-inset-top))!important;right:calc(18px + env(safe-area-inset-right))!important}
+  .chip:not(.chips .chip){font-size:13.5px;padding:7px 11px}
+}
+html,body{overflow-x:hidden}
+
+/* fullscreen flottante visibile anche nel menu: sposta topbar in partita */
+body.pp-fs-floating .topbar{padding-right:52px}
+@media (max-height:520px) and (min-width:561px){.pp-fs-float{top:calc(14px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right))}}
+@media (max-width:560px){.pp-fs-float{top:calc(16px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right))}}

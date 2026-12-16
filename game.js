@@ -26,7 +26,8 @@
     record: $('record'), overlay: $('overlay'), ovTitle: $('ov-title'), ovName: $('ov-name'),
     ovText: $('ov-text'), ovPrimary: $('ov-primary'), ovSecondary: $('ov-secondary'), ovTertiary: $('ov-tertiary'),
     btnPlay: $('btn-play'), btnUndo: $('btn-undo'), btnReset: $('btn-reset'), btnHint: $('btn-hint'),
-    btnMenu: $('btn-menu'), btnPause: $('btn-pause'), btnSound: $('btn-sound')
+    btnMenu: $('btn-menu'), btnPause: $('btn-pause'), btnSound: $('btn-sound'), btnFs: $('btn-fullscreen'),
+    hudModeName: $('hud-mode-name'), hudSize: $('hud-size')
   };
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -259,6 +260,8 @@
     });
   }
   function updateHud() {
+    els.hudModeName.textContent = MODES[state.mode].label;
+    els.hudSize.textContent = state.size + '×' + state.size;
     els.field.textContent = state.mode === 'storm' ? String(state.cleared + 1) : String(state.level);
     els.water.textContent = String(waterCount());
     els.moves.textContent = String(state.moves);
@@ -306,6 +309,7 @@
     hideOverlay();
     els.start.classList.add('hidden');
     els.play.classList.remove('hidden');
+    document.body.classList.add('playing');
     if (mode === 'storm') {
       state.score = 0;
       state.cleared = 0;
@@ -326,6 +330,7 @@
     hideOverlay();
     els.play.classList.add('hidden');
     els.start.classList.remove('hidden');
+    document.body.classList.remove('playing');
     refreshStart();
   }
   function refreshStart() {
@@ -575,6 +580,7 @@
   document.addEventListener('keydown', function (e) {
     if (state.screen !== 'play') return;
     var key = e.key;
+    if (key === 'Escape' && fsElement()) return; // Esc esce dal fullscreen, niente pausa
     if (key === 'Escape' || key === 'p' || key === 'P') {
       e.preventDefault();
       if (state.paused) resumeGame(); else pauseGame();
@@ -599,6 +605,31 @@
   });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && state.screen === 'play' && state.mode === 'storm' && !state.paused && !state.finished) pauseGame();
+  });
+
+  /* fullscreen: red button inside the game, also in the menu.
+     iPhone Safari has no element fullscreen: button hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { els.btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) els.btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  els.btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { els.btnFs.classList.add('hidden'); });
+    } catch (err) { els.btnFs.classList.add('hidden'); }
   });
 
   refreshStart();

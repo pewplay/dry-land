@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#bfe3f2">
   <title>Dry Land</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -12,23 +12,33 @@
 <body>
   <main id="app">
     <section id="play" class="hidden" aria-label="Dry Land play area">
-      <header id="head">
-        <div class="stat"><span class="stat-label" id="label-field">Field</span><span id="stat-field" class="stat-value">1</span></div>
-        <div class="stat"><span class="stat-label">Water</span><span id="stat-water" class="stat-value">0</span></div>
-        <div class="stat"><span class="stat-label">Moves</span><span id="stat-moves" class="stat-value">0</span></div>
-        <div class="stat"><span class="stat-label">Par</span><span id="stat-par" class="stat-value">0</span></div>
-        <div class="stat extra-stat"><span class="stat-label" id="label-extra">Stars</span><span id="stat-extra" class="stat-value">0</span></div>
-        <div class="topbar">
-          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-          </button>
-          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </header>
+      <div id="hud-mode">
+        <div class="mode-name" id="hud-mode-name">Polder trail</div>
+        <div class="mode-sub"><span id="label-field">Field</span> <span id="stat-field">1</span> · <span id="hud-size">5×5</span></div>
+      </div>
+      <div id="scoreboard" aria-label="Field status">
+        <div class="sb-cell sb-water"><span class="sb-label">Water left</span><span class="sb-value" id="stat-water">0</span></div>
+        <div class="sb-cell sb-moves"><span class="sb-label">Moves / Par</span><span class="sb-value"><span id="stat-moves">0</span><span class="sb-slash">/</span><span id="stat-par">0</span></span></div>
+        <div class="sb-cell sb-extra"><span class="sb-label" id="label-extra">Stars</span><span class="sb-value" id="stat-extra">★ 0</span></div>
+      </div>
 
       <div id="stage">
+        <svg id="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8dcf2"/><stop offset=".62" stop-color="#dff3e8"/><stop offset="1" stop-color="#fdf3d3"/></linearGradient></defs>
+          <rect width="1280" height="720" fill="url(#sky)"/>
+          <circle cx="1130" cy="96" r="46" fill="#ffd166"/><circle cx="1130" cy="96" r="66" fill="#ffd166" opacity=".25"/>
+          <g fill="#ffffff" opacity=".92"><ellipse cx="210" cy="92" rx="92" ry="26"/><ellipse cx="272" cy="78" rx="62" ry="22"/><ellipse cx="880" cy="66" rx="76" ry="20"/><ellipse cx="930" cy="54" rx="48" ry="16"/></g>
+          <path d="M0 470 Q320 420 640 458 T1280 446 V720 H0 Z" fill="#8fd07a"/>
+          <path d="M0 540 Q360 492 720 528 T1280 516 V720 H0 Z" fill="#57b368"/>
+          <path d="M0 640 Q420 596 860 628 T1280 618 V720 H0 Z" fill="#2f8f47"/>
+          <path d="M-20 586 Q340 548 700 576 T1300 566 L1300 606 Q700 618 340 590 T-20 622 Z" fill="#57b6ee" opacity=".9"/>
+          <path d="M-20 598 Q340 562 700 588 T1300 580" fill="none" stroke="#dff2ff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <g transform="translate(118,300)"><path d="M-16 170 L-6 40 L6 40 L16 170 Z" fill="#8a5a33"/><path d="M-20 170 L20 170 L16 148 L-16 148 Z" fill="#6e4525"/><rect x="-7" y="86" width="14" height="20" rx="3" fill="#fdf3d3"/><g class="scene-blades" stroke="#f3e5c3" stroke-width="7" stroke-linecap="round"><path d="M0 34 L0 -52"/><path d="M0 34 L86 34"/><path d="M0 34 L0 120"/><path d="M0 34 L-86 34"/></g><g fill="#f3e5c3"><rect x="0" y="-52" width="26" height="18" rx="4"/><rect x="68" y="34" width="18" height="26" rx="4"/><rect x="-26" y="102" width="26" height="18" rx="4"/><rect x="-86" y="8" width="18" height="26" rx="4"/></g><circle cx="0" cy="34" r="9" fill="#5b3a1e"/></g>
+          <g transform="translate(1168,392) scale(.62)"><path d="M-16 170 L-6 40 L6 40 L16 170 Z" fill="#7a5230"/><g stroke="#f3e5c3" stroke-width="7" stroke-linecap="round"><path d="M0 34 L60 -26"/><path d="M0 34 L60 94"/><path d="M0 34 L-60 94"/><path d="M0 34 L-60 -26"/></g><circle cx="0" cy="34" r="9" fill="#5b3a1e"/></g>
+          <g stroke="#2f8f47" stroke-width="5" stroke-linecap="round"><path d="M60 700 v-44M84 706 v-58M110 700 v-38M1170 706 v-52M1196 700 v-40M1222 708 v-60"/></g>
+          <g><circle cx="60" cy="650" r="10" fill="#e5484d"/><circle cx="84" cy="642" r="10" fill="#ffd166"/><circle cx="110" cy="656" r="10" fill="#e5489d"/><circle cx="1170" cy="648" r="10" fill="#ffd166"/><circle cx="1196" cy="654" r="10" fill="#e5484d"/><circle cx="1222" cy="642" r="10" fill="#ffffff"/></g>
+          <g fill="#ffffff" opacity=".85"><ellipse cx="330" cy="560" rx="34" ry="13"/><circle cx="360" cy="550" r="10"/><path d="M368 550 l16 4 -16 5z" fill="#e9a13b"/></g>
+        </svg>
         <div id="dike">
           <div id="board" role="group" aria-label="Polder tiles. Pressing a tile flips it and its four neighbours between water and land."></div>
           <svg id="mill" viewBox="0 0 100 100" aria-hidden="true">
@@ -50,7 +60,7 @@
         <button id="btn-hint" class="pp-btn ctl" type="button">Hint</button>
         <button id="btn-menu" class="pp-btn ctl" type="button">Menu</button>
       </div>
-      <p id="hint">Press a tile to flip it <strong>and its four neighbours</strong> between water and land. Drain every tile. Hover or focus previews the flip; <strong>arrows</strong> move, <strong>Enter</strong> presses, <strong>U</strong> undo, <strong>H</strong> hint.</p>
+      <p id="hint">Press a tile to flip it <strong>and its four neighbours</strong> between water and land. Drain every tile. Hover or focus previews the flip; <strong>arrows</strong> move, <strong>Enter</strong> presses, <strong>U</strong> undo, <strong>H</strong> hint. The red button top-right is fullscreen.</p>
       <p id="live" class="sr-only" aria-live="polite"></p>
     </section>
 
@@ -60,7 +70,7 @@
           <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#173a2e"/><g><rect x="7" y="7" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="20" y="7" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="33" y="7" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="7" y="20" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="20" y="20" width="11" height="11" rx="3" fill="#57c46e"/><rect x="33" y="20" width="11" height="11" rx="3" fill="#2e7fd9"/><rect x="7" y="33" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="20" y="33" width="11" height="11" rx="3" fill="#3fae5a"/><rect x="33" y="33" width="11" height="11" rx="3" fill="#2e7fd9"/></g><path d="M22 13.5c2-2 5-2 7 0M9.5 26.5c2-2 5-2 7 0M35.5 26.5c2-2 5-2 7 0M35.5 39.5c2-2 5-2 7 0" stroke="#dff2ff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M25.5 29v-5M25.5 24c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4z" stroke="#eaffea" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Dry Land</h1>
-            <p class="pp-start-lead">A quiet little polder, half under water. Every press flips a tile and its four neighbours — drain the whole field and keep it dry.</p>
+            <p class="pp-start-lead">A quiet little polder, half under water. Every press flips a tile and its four neighbours — drain the whole field and keep it dry. Tap a tile — it flips with its four neighbours.</p>
           </div>
         </header>
         <div class="pp-modes">
@@ -94,6 +104,17 @@
           <button id="ov-tertiary" class="pp-btn" type="button">Main menu</button>
         </div>
       </div>
+    </div>
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </main>
   <script src="game.js"></script>
