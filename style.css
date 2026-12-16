@@ -75,7 +75,7 @@ body { font-family: var(--pp-font); -webkit-user-select: none; user-select: none
   100% { transform: scaleY(1); }
 }
 #mill {
-  position: absolute; right: -14px; bottom: -18px; width: clamp(64px, 13vmin, 104px); height: auto;
+  position: absolute; right: 0; bottom: -10px; width: clamp(64px, 13vmin, 104px); height: auto;
   pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); z-index: 3;
 }
 #mill .blades { transform-origin: 50px 42px; animation: millTurn 14s linear infinite; }
