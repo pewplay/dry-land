@@ -16,3 +16,13 @@ html #hud-mode .mode-sub { font-size: 12px; font-weight: 600; line-height: 1.3; 
   html #scoreboard .sb-mid { font-size: 10.5px; }
   html #hud-mode .mode-name { font-size: 13.5px; }
 }
+
+/* Comandi in alto a destra: fullscreen e audio stanno sempre fermi nell'angolo, nello stesso ordine.
+ * Pausa e comandi che servono solo in partita (suggerimenti, annulla, fine…) compaiono a SINISTRA di questi,
+ * così quando la partita inizia fullscreen e audio non si spostano. Sulla schermata iniziale la pausa non c'è
+ * e l'audio sì (si può spegnere prima di giocare). */
+:where(:has(> :is(#btn-fullscreen, #btnFullscreen, #btn-full))) > button { order: -1; }
+:is(#btn-fullscreen, #btnFullscreen, #btn-full) { order: 0; }
+:is(#btn-sound, #mute-btn) { order: 1; }
+body:has(.pp-start:not(.hidden)) :is(#btn-pause, #pause-btn, #btnPause) { display: none !important; }
+body:has(.pp-start:not(.hidden)) :is(#btn-sound, #mute-btn) { display: grid !important; }
