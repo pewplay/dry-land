@@ -1,0 +1,18 @@
+/*! PewPlay Punteggi — stesso aspetto, chiaro e leggibile, per punteggi e testi dell'HUD in tutti i giochi.
+ * Caricato DOPO style.css: tocca solo la tipografia (dimensioni, peso, numeri), non colori né posizioni.
+ * Copyright (c) 2026 PewPlay · MIT License */
+html #scoreboard, html #hud-mode { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+/* numeri: grandi, pesanti, cifre della stessa larghezza (non "ballano" quando cambiano) */
+html #scoreboard .sb-score { font-weight: 900; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+/* nomi sopra i numeri: maiuscolo, leggibile */
+html #scoreboard .sb-name { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; }
+/* testo centrale (regole, turno, record): mai minuscolo */
+html #scoreboard .sb-mid { font-size: 11.5px; font-weight: 700; line-height: 1.3; letter-spacing: .02em; }
+/* riquadro modalità in alto a sinistra */
+html #hud-mode .mode-name { font-size: 15px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+html #hud-mode .mode-sub { font-size: 12px; font-weight: 600; line-height: 1.3; }
+@media (max-width: 560px), (max-height: 480px) {
+  html #scoreboard .sb-name { font-size: 11px; letter-spacing: .05em; }
+  html #scoreboard .sb-mid { font-size: 10.5px; }
+  html #hud-mode .mode-name { font-size: 13.5px; }
+}
