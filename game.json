@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
-  "about": "Dry Land is a quiet logic puzzle about a little polder that will not stay dry. The field is a grid of tiles, each one either green land with a sprout or blue water with waves. Pressing a tile flips it together with the tiles directly above, below, left and right of it — water becomes land, but land floods straight back. You clear the field when every single tile is green.\n\nEvery field is generated so that a solution always exists, and par shows the fewest presses that can drain it, so you can chase a perfect three-star clear. The field sits in a little daylight polder with a turning windmill, a canal and tulips, the water left to drain is shown big at the top, and the red button in the corner switches fullscreen. Hovering or focusing a tile previews exactly which tiles will flip, Undo and Reset are always there, and a hint will point at a press from a shortest solution when you are stuck.\n\nPlay Calm fields for gentle 4×4 puzzles, follow the Polder trail as fields grow from 4×4 to 6×6, or try Storm drain: 90 seconds to clear as many big fields as you can, with four extra seconds for every field you dry. Your progress, stars and best storm score are saved on this device.",
+  "about": "Dry Land is a quiet logic puzzle about a little polder that will not stay dry. The field is a grid of tiles, each one either green land with a sprout or blue water with waves. Pressing a tile flips it together with the tiles directly above, below, left and right of it — water becomes land, but land floods straight back. You clear the field when every single tile is green.\n\nEvery field is generated so that a solution always exists, and par shows the fewest presses that can drain it, so you can chase a perfect three-star clear. The field sits in a little daylight polder with a turning windmill, a canal and tulips, and the water left to drain is shown big at the top. Hovering or focusing a tile previews exactly which tiles will flip, Undo and Reset are always there, and a hint will point at a press from a shortest solution when you are stuck.\n\nPlay Calm fields for gentle 4×4 puzzles, follow the Polder trail as fields grow from 4×4 to 6×6, or try Storm drain: 90 seconds to clear as many big fields as you can, with four extra seconds for every field you dry. Your progress, stars and best storm score are saved on this device.",
   "author": "PewPlay",
   "category": "Puzzle",
   "controls": [
@@ -34,9 +34,18 @@
     }
   ],
   "cover": "cover.png",
-  "description": "Drain a flooded polder tile by tile: every press flips a tile and its four neighbours. A calm logic puzzle, free in your browser.",
+  "seoTitle": "Dry Land: Free Tile Flipping Logic Puzzle Online",
+  "description": "Dry Land is a free browser logic puzzle: drain a flooded polder by flipping each tile and its four neighbours until every square is green.",
   "draft": false,
   "faq": [
+    {
+      "question": "How do you solve Dry Land puzzles?",
+      "answer": "Work from the top row down: to dry a water tile, press the tile directly below it. Order does not matter, and pressing a tile twice cancels out, so focus on which tiles to press."
+    },
+    {
+      "question": "What does par mean in Dry Land?",
+      "answer": "Par is the fewest number of presses that can drain the field. Clear it in that many to earn three stars. Using a hint caps the field at two stars."
+    },
     {
       "answer": "Yes. It is completely free and runs in your browser, with no download or sign-up.",
       "question": "Is Dry Land free to play?"
@@ -58,7 +67,7 @@
       "question": "Does it work on phones and tablets?"
     }
   ],
-  "howToPlay": "Pick Calm fields, Polder trail or Storm drain and press Start. Click or tap a tile to flip it and its four direct neighbours between water and land; the field is cleared when no water tiles remain. Match the par press count for three stars. Use Undo to take a press back, Reset to start the field over, and Hint when you need a nudge. In Storm drain the clock runs for 90 seconds and every cleared field adds four seconds. The red button in the top-right corner switches fullscreen on and off, in the menu too; on iPhone, where element fullscreen is not available, the button stays hidden.",
+  "howToPlay": "Dry Land is a logic puzzle where your goal is to turn every water tile into green land. Click or tap a tile to flip it together with the tiles directly above, below, left and right of it. Water becomes land, but land floods back into water. Hovering or focusing a tile previews what will flip.\n\nThe field is cleared when no water remains, and matching the par number of presses earns three stars. Use Undo to take a press back, Reset to start again, or Hint for a nudge. Calm fields offers gentle 4×4 puzzles, Polder trail grows from 4×4 to 6×6, and Storm drain gives you 90 seconds to clear big fields, adding four seconds for each one you dry.",
   "orientation": "any",
   "playMode": "SinglePlayer",
   "screenshots": [
